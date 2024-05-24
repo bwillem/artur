@@ -3,7 +3,6 @@
 import NextLink from "next/link"
 import Container from "./container"
 import { LinkProps, useColorModeValue } from "@chakra-ui/react"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Link, Box, Heading, HStack, Text } from '@/components/chakra'
 
@@ -77,7 +76,7 @@ function Header() {
                     <HeaderLink href='/work' as={NextLink}>
                         Work
                     </HeaderLink>
-                    <HeaderLink href='/work' as={NextLink}>
+                    <HeaderLink href='/gear-rental' as={NextLink}>
                         Gear rental
                     </HeaderLink>
                     <HeaderLink href='/work' as={NextLink}>
