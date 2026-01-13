@@ -10,4 +10,9 @@ export {
     Text,
     Link,
     Button,
+    Tabs,
+    TabList,
+    TabPanels,
+    Tab,
+    TabPanel,
  } from "@chakra-ui/react";

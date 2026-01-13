@@ -44,29 +44,29 @@ function Header() {
                 display='flex'
                 py={6}
                 as='nav'>
-                {/* <NextLink href='/'>
-                    <Image
+                <NextLink href='/'>
+                    {/* <Image
                         alt='think farm logo'
                         src='/think-farm.png'
                         height='64'
-                        width='64' />
-                </NextLink> */}
-                <Heading
-                    fontSize='lg'
-                    textTransform='uppercase'
-                    letterSpacing='2xl'
-                    fontWeight='light'
-                    color={nameColor}
-                    as='h1'>
-                    Art Gajda{` `}
-                    <Text
-                        letterSpacing='xl'
-                        fontSize='sm'
-                        color={cinColor}
-                        as='span'>
-                        Cinematographer
-                    </Text>
-                </Heading>
+                        width='64' /> */}
+                    <Heading
+                        fontSize='lg'
+                        textTransform='uppercase'
+                        letterSpacing='2xl'
+                        fontWeight='light'
+                        color={nameColor}
+                        as='h1'>
+                        Art Gajda{` `}
+                        <Text
+                            letterSpacing='xl'
+                            fontSize='sm'
+                            color={cinColor}
+                            as='span'>
+                            Cinematographer
+                        </Text>
+                    </Heading>
+                </NextLink>
                 <HStack
                     align='center'
                     justify='space-between'
@@ -79,10 +79,10 @@ function Header() {
                     <HeaderLink href='/gear-rental' as={NextLink}>
                         Gear rental
                     </HeaderLink>
-                    <HeaderLink href='/work' as={NextLink}>
+                    <HeaderLink href='/about' as={NextLink}>
                         About
                     </HeaderLink>
-                    <HeaderLink href='/about' as={NextLink}>
+                    <HeaderLink href='/contact' as={NextLink}>
                         Contact
                     </HeaderLink>
                 </HStack>
