@@ -1,10 +1,9 @@
 'use client'
 import { Box } from '@/components/chakra'
-import { BoxProps, useColorModeValue } from '@chakra-ui/react'
+import { BoxProps } from '@chakra-ui/react'
 
 const ThemedBackground = (props: BoxProps) => {
-    const bg = useColorModeValue('white', 'gray.800')
-    return <Box background={bg} {...props} />
+    return <Box background='white' {...props} />
 }
 
 export default ThemedBackground

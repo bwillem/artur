@@ -1,18 +1,11 @@
-import { ThemeConfig, extendTheme } from "@chakra-ui/react";
-import { mode } from '@chakra-ui/theme-tools'
+import { extendTheme } from "@chakra-ui/react";
 import { Inter, Jost } from 'next/font/google'
 import Button from './styles/button'
 
 const inter = Inter({ subsets: ['latin'] })
 const jost = Jost({ subsets: ['latin'] })
 
-const config: ThemeConfig = {
-    initialColorMode: 'light',
-    useSystemColorMode: false,
-}
-
 const theme = extendTheme({
-    config,
     fonts: {
         heading: jost.style.fontFamily,
         body: inter.style.fontFamily,

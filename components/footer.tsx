@@ -1,14 +1,14 @@
 'use client'
 import NextLink from "next/link"
 import Container from "./container"
-import { LinkProps, Stack, useColorModeValue } from "@chakra-ui/react"
+import { LinkProps, Stack } from "@chakra-ui/react"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Link, Box, Heading, HStack, Text } from '@/components/chakra'
 
 function FooterLink(props: LinkProps) {
-    const color = useColorModeValue('gray.400', 'gray.500')
-    const hoverColor = useColorModeValue('black', 'white')
+    const color = 'gray.400'
+    const hoverColor = 'black'
     const pathname = usePathname()
     const selected = pathname === props.href
 
@@ -29,8 +29,8 @@ function FooterLink(props: LinkProps) {
 }
 
 function Header() {
-    const nameColor = useColorModeValue('black', 'white')
-    const cinColor = useColorModeValue('gray.400', 'gray.500')
+    const nameColor = 'black'
+    const cinColor = 'gray.400'
 
     return (
         <Box

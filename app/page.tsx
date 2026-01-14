@@ -7,12 +7,16 @@ import ImageLink from '@/components/imageLink'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: { 
+  title: {
     default: 'Artur Gadja',
     template: '% | Artur Gadja',
   },
   description: 'Artur Gadja, Cinematographer',
-  viewport: 'width=device-width, initial-scale=1',
+}
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
 }
 
 export default function Home() {
