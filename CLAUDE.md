@@ -18,6 +18,17 @@ npm run build      # needs Cloudinary credentials
 npm start
 ```
 
+## Pull requests
+
+Before any PR merges, always:
+
+1. Run an independent review agent on the full PR diff. It must be a fresh agent that did not write the code, told what the change should do but not what to conclude.
+2. Verify each finding against the code or by running it. Reviewers can be wrong.
+3. Fix confirmed problems. If the fixes are more than trivial, review them the same way.
+4. Record the findings and what was done about each in a PR comment.
+
+The repo is public: keep credentials, private contact details and candid client notes out of commits, issues and PRs.
+
 ## Architecture
 
 - **app/**: pages. Content pages are static; `/portfolio` refreshes daily.
