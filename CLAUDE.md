@@ -31,7 +31,7 @@ The repo is public: keep credentials, private contact details and candid client 
 
 ## Architecture
 
-- **app/**: pages. Content pages are static; `/portfolio` refreshes daily.
+- **app/**: pages. All pages are static and change only on deploy.
 - **components/**: server components by default. Only add `'use client'` where interaction needs it.
 - **content/**: site content as typed data. There is no CMS. `site.ts` holds contact details, navigation and social links.
 - **util/cloudinary.ts**: builds Cloudinary URLs. Safe in the browser.

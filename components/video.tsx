@@ -53,7 +53,7 @@ export default function Video({ video, title, children }: Props) {
   const overlay = (label: string) => (
     <>
       {children}
-      <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/50">
+      <span className="absolute inset-0 flex items-center justify-center bg-black/55 transition-colors group-hover:bg-black/70">
         <span className="border border-white px-6 py-3 font-heading font-light uppercase tracking-label text-white">
           {label}
         </span>

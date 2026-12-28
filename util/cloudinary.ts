@@ -5,7 +5,10 @@ type UrlOptions = {
   aspectRatio?: string
 }
 
-const base = `https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}`
+const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
+if (!cloudName) throw new Error('NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is not set')
+
+const base = `https://res.cloudinary.com/${cloudName}`
 
 const encodeId = (publicId: string) => publicId.split('/').map(encodeURIComponent).join('/')
 

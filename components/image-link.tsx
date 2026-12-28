@@ -13,7 +13,7 @@ export default function ImageLink({ href, title, children, className = '' }: Pro
   return (
     <Link href={href} className={`group relative block overflow-hidden rounded-sm ${className}`}>
       {children}
-      <span className="absolute inset-0 flex items-center justify-center bg-black/40 p-4 transition-colors duration-500 group-hover:bg-black/60">
+      <span className="absolute inset-0 flex items-center justify-center bg-black/55 p-4 transition-colors duration-500 group-hover:bg-black/70">
         <span className="text-center font-heading font-light uppercase tracking-title text-white">
           {title}
         </span>

@@ -1,11 +1,18 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { navigation } from '@/content/site'
 import NavLink from './nav-link'
 
+/** The header outlives navigation, so the key closes the menu on every new page. */
 export default function MobileMenu() {
+  return <Menu key={usePathname()} />
+}
+
+function Menu() {
   const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -15,12 +22,19 @@ export default function MobileMenu() {
       setOpen(false)
       button.current?.focus()
     }
+    const onClick = (event: MouseEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('click', onClick)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('click', onClick)
+    }
   }, [open])
 
   return (
-    <div className="lg:hidden">
+    <div ref={root} className="lg:hidden">
       <button
         ref={button}
         type="button"

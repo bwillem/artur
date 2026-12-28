@@ -6,7 +6,6 @@ import { imageUrl, videoUrl } from '@/util/cloudinary'
 import { getFolder } from '@/util/media'
 import { getProjects } from '@/util/projects'
 
-export const revalidate = 86400
 export const dynamicParams = false
 
 type Props = { params: Promise<{ slug: string }> }

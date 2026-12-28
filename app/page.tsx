@@ -24,7 +24,8 @@ export default function Home() {
             fill
             preload={index === 0}
             placeholder="blur"
-            sizes="(min-width: 1312px) 1280px, 100vw"
+            // On phones the 3:1 image is cropped to 3:2, so it renders at twice the box width.
+            sizes="(min-width: 1312px) 1280px, (min-width: 640px) 100vw, 200vw"
             className="object-cover"
           />
         </ImageLink>

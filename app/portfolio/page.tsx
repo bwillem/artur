@@ -4,8 +4,6 @@ import Container from '@/components/container'
 import ImageLink from '@/components/image-link'
 import { getProjects } from '@/util/projects'
 
-export const revalidate = 86400
-
 export const metadata: Metadata = {
   title: 'Portfolio',
   description: 'Documentary, non-profit and commercial film projects by ThinkFarm Productions.',

@@ -36,9 +36,7 @@ export default function Footer() {
             </li>
           ))}
         </ul>
-        <p>
-          Copyright {new Date().getFullYear()} {site.name}
-        </p>
+        <p>© {site.name}</p>
       </Container>
     </footer>
   )
