@@ -1,6 +1,9 @@
 export type Photo = {
   /** Cloudinary public ID. */
   publicId: string
+  /** Size of the original in pixels. */
+  width: number
+  height: number
   /** What the picture shows, for people who can't see it. */
   alt: string
 }
