@@ -1,53 +1,34 @@
-import { Stack } from '@/components/chakra'
-import cinematography from '../public/img/art_gadja_cinematography.png'
-import notForProfit from '../public/img/art_gadja_not_for_profit.png'
-import about from '../public/img/art_gadja_about.png'
+import Image from 'next/image'
 import Container from '@/components/container'
-import ImageLink from '@/components/imageLink'
-import { Metadata } from 'next'
+import ImageLink from '@/components/image-link'
+import { site } from '@/content/site'
+import about from '@/public/img/about.png'
+import cinematography from '@/public/img/cinematography.png'
+import nonprofit from '@/public/img/nonprofit.png'
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Artur Gadja',
-    template: '% | Artur Gadja',
-  },
-  description: 'Artur Gadja, Cinematographer',
-}
-
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-}
+const bands = [
+  { title: 'Cinematography', href: '/portfolio', image: cinematography },
+  { title: 'Gear rental', href: '/rentals', image: about },
+  { title: 'Non-profit', href: '/our-nonprofit-work', image: nonprofit },
+]
 
 export default function Home() {
   return (
-    <>
-      <Container>
-        <Stack spacing={4} my={4}>
-          <ImageLink
-            alt='cinematography'
-            href='/work'
-            src={cinematography}
-            height='400px'
-          >
-            Cinematography
-          </ImageLink>
-          <ImageLink
-            alt='rent gear'
-            href='/gear-rental'
-            src={about}
-          >
-            Gear rental
-          </ImageLink>
-          <ImageLink
-            alt='not for profit'
-            href='/not-for-profit'
-            src={notForProfit}
-          >
-            Not for profit
-          </ImageLink>
-        </Stack>
-      </Container>
-    </>
+    <Container className="flex flex-col gap-4 pt-4">
+      <h1 className="sr-only">{site.name}</h1>
+      {bands.map(({ title, href, image }, index) => (
+        <ImageLink key={href} href={href} title={title} className="aspect-[3/2] sm:aspect-[3/1]">
+          <Image
+            src={image}
+            alt=""
+            fill
+            preload={index === 0}
+            placeholder="blur"
+            sizes="(min-width: 1312px) 1280px, 100vw"
+            className="object-cover"
+          />
+        </ImageLink>
+      ))}
+    </Container>
   )
 }

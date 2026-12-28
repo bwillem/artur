@@ -4,87 +4,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a photography/cinematography portfolio website for Artur Gadja, built with Next.js 13+ (App Router), Chakra UI, and Tailwind CSS. The site displays portfolio work organized into categories (cinematography, gear rental, not-for-profit) with images hosted on Cloudinary.
+The website for ThinkFarm Productions, Art Gajda's film production and equipment rental company in Kelowna, BC. It replaces the WordPress site at thinkfarmproductions.ca. Built with Next.js 16 (App Router), React 19 and Tailwind CSS 3, with media on Cloudinary. The build plan is tracked in GitHub issues.
 
-## Development Commands
+The surname is spelled **Gajda**, not "Gadja".
+
+## Commands
 
 ```bash
-# Start development server (runs on http://localhost:3000)
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Run linter
+npm run dev        # http://localhost:3000
 npm run lint
+npm run typecheck
+npm run build      # needs Cloudinary credentials
+npm start
 ```
 
 ## Architecture
 
-### Tech Stack Hybrid Approach
-This project uses **both Chakra UI and Tailwind CSS** together:
-- **Chakra UI**: Primary component library for layout components (Box, Stack, Grid, etc.) and theme system
-- **Tailwind CSS**: Used for custom styling, particularly the aurora background animation effect
-- Components in `components/chakra.tsx` export commonly-used Chakra components marked as `'use client'`
+- **app/**: pages. Content pages are static; `/portfolio` refreshes daily.
+- **components/**: server components by default. Only add `'use client'` where interaction needs it.
+- **content/**: site content as typed data. There is no CMS. `site.ts` holds contact details, navigation and social links.
+- **util/cloudinary.ts**: builds Cloudinary URLs. Safe in the browser.
+- **util/media.ts**: server-only Cloudinary folder listing and blur placeholders.
+- **util/projects.ts**: temporary project list read from Cloudinary, until `content/projects.ts` replaces it.
 
-### File Structure
-- **app/**: Next.js App Router pages
-  - `layout.tsx`: Root layout with Header, Footer, ThemedBackground wrapper
-  - `page.tsx`: Homepage with category navigation
-  - `work/page.tsx`: Gallery of work items fetched from Cloudinary
-  - `work/[id]/page.tsx`: Individual project pages with images and videos
-  - `about/page.tsx`, `not-for-profit/page.tsx`, `gear-rental/page.tsx`: Category pages
-- **components/**: Reusable UI components
-  - Client components are marked with `'use client'` directive
-  - `providers.tsx`: Chakra UI provider wrapper (client component)
-  - `themedBackground.tsx`: Light/dark mode background wrapper
-  - `aurora-background.tsx`: Tailwind-based animated background effect
-  - `imageLink.tsx`, `remoteImageLink.tsx`: Image components with overlay effects
-- **util/**: Utility functions
-  - `fetch.ts`: Server-only data fetching from Cloudinary (uses `cache()` for deduplication)
-  - `cloudinary.ts`: URL builder for Cloudinary transformations
-  - `blurPlaceholder.ts`: Server-only blur placeholder generation using Sharp
-- **theme.ts**: Chakra UI theme configuration with custom fonts (Inter for body, Jost for headings)
-- **styles/**: Component style overrides for Chakra UI
+`params` in dynamic routes is a Promise and must be awaited.
 
-### Cloudinary Integration
-The site uses Cloudinary for image/video hosting with a folder-based organization:
-- Images fetched server-side using the Cloudinary SDK in `util/fetch.ts`
-- Folders correspond to portfolio categories (e.g., "work", "work/[project-name]")
-- Blur placeholders generated server-side with Sharp for progressive loading
-- Image URLs constructed with transformations (e.g., `w_934` for width)
-- Videos use MP4 format (filtered in `isVideo()` helper)
+### Images and video
 
-### Server-Side Data Fetching
-- Files marked with `'server-only'` import contain server-side code only
-- React `cache()` wrapper used for request deduplication
-- `revalidate` export in `util/fetch.ts` sets revalidation at 24 hours
+- Use `CloudinaryImage` for Cloudinary media. It fills its positioned parent and needs `alt` and `sizes`. Cloudinary handles format, quality and cropping, bypassing the Next.js optimizer.
+- Set `preload` only on the main image at the top of a page.
+- Use `alt=""` inside `ImageLink`, because its title already names the link.
+- Use `Video` for YouTube and Vimeo. It loads the player on click. Set `embeddable: false` when the owner blocks embedding.
 
-### TypeScript Configuration
-- Path alias `@/*` maps to root directory for cleaner imports
-- `noImplicitAny: false` (less strict typing)
-- `strict: true` enabled for other type checks
+### Styling
 
-### Styling Patterns
-- Chakra UI props for responsive design (`display`, `flexDir`, etc.)
-- Light mode only (dark mode support removed for simplicity)
-- Tailwind custom animations defined in `tailwind.config.js` (aurora effect)
-- Letter spacing extended in theme (`xl: 0.2em`, `2xl: 0.4em`)
+- Tailwind only. Headings use Jost, body text uses Inter.
+- `tracking-label` and `tracking-title` give the site's wide letter spacing.
+- Light mode only.
+- Each page has exactly one `h1`.
 
-### Environment Variables
-The project expects these environment variables:
-- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`: Public Cloudinary cloud name (used client-side)
-- `CLOUD_NAME`: Cloudinary cloud name (server-side, though currently commented out in config)
-- `CLOUDINARY_API_KEY`: Cloudinary API credentials (commented out)
-- `CLOUDINARY_API_SECRET`: Cloudinary API credentials (commented out)
+### Environment variables
 
-Note: Cloudinary config in `cloudinary.ts` has credentials commented out, relying on environment-based auto-config.
-
-### Image Optimization
-- Next.js Image component used throughout with `placeholder='blur'`
-- Remote images configured in `next.config.js` for `res.cloudinary.com` domain
-- Responsive `sizes` attribute for proper image selection
-- Blur placeholders generated via Sharp with quality reduction
+- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`: used to build media URLs
+- `CLOUDINARY_URL`: server-side API credentials

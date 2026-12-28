@@ -1,9 +1,5 @@
-'use client'
+import type { ComponentProps } from 'react'
 
-import { Box, BoxProps } from "@chakra-ui/react"
-
-function Container(props: BoxProps) {
-    return <Box maxW='1312px' mx='auto' px={4} {...props} />
+export default function Container({ className = '', ...props }: ComponentProps<'div'>) {
+  return <div className={`mx-auto w-full max-w-site px-4 ${className}`} {...props} />
 }
-
-export default Container

@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-black;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex items-center justify-center rounded-md bg-gray-100 px-4 py-2 font-heading font-light uppercase tracking-label transition-colors hover:bg-gray-200;
+  }
+}
