@@ -14,7 +14,8 @@ The surname is spelled **Gajda**, not "Gadja".
 npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
-npm run build      # needs Cloudinary credentials
+npm run check:content   # slugs, story files, alt text, photos on Cloudinary
+npm run build           # runs check:content first; needs Cloudinary credentials
 npm start
 ```
 
@@ -33,7 +34,12 @@ The repo is public: keep credentials, private contact details and candid client 
 
 - **app/**: pages. All pages are static and change only on deploy.
 - **components/**: server components by default. Only add `'use client'` where interaction needs it.
-- **content/**: site content as typed data. There is no CMS. `site.ts` holds contact details, navigation and social links.
+- **content/**: site content as typed data (`types.ts`). There is no CMS.
+  - `site.ts`: contact details, navigation, social links
+  - `projects.ts`: portfolio and showreel. A project without a `video` is "coming soon" and gets no page.
+  - `gear.ts`, `rentals.ts`: equipment list, truck and rental terms. Gear `id`s must stay stable.
+  - `stories/`: `index.ts` lists the posts, with one MDX file per slug. Slugs match the original site's addresses.
+  - `photos.ts`: photos for other pages
 - **util/cloudinary.ts**: builds Cloudinary URLs. Safe in the browser.
 - **util/media.ts**: server-only Cloudinary folder listing and blur placeholders.
 - **util/projects.ts**: temporary project list read from Cloudinary, until `content/projects.ts` replaces it.
@@ -42,6 +48,7 @@ The repo is public: keep credentials, private contact details and candid client 
 
 ### Images and video
 
+- Photos live under `thinkfarm/` on Cloudinary and are referenced by public ID, always with alt text.
 - Use `CloudinaryImage` for Cloudinary media. It fills its positioned parent and needs `alt` and `sizes`. Cloudinary handles format, quality and cropping, bypassing the Next.js optimizer.
 - Set `preload` only on the main image at the top of a page.
 - Use `alt=""` inside `ImageLink`, because its title already names the link.
