@@ -1,13 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-
-export type VideoSource = {
-  provider: 'youtube' | 'vimeo'
-  id: string
-  /** Set to false when the owner blocks embedding; the poster then links out. */
-  embeddable?: boolean
-}
+import type { VideoSource } from '@/content/types'
 
 const providers = {
   youtube: {

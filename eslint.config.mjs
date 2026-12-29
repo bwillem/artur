@@ -9,5 +9,5 @@ export default defineConfig([
     files: ['*.config.js'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
-  globalIgnores(['.next/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', '.claude/**', 'next-env.d.ts']),
 ])
