@@ -9,7 +9,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gear } from '../content/gear.ts'
 import { pagePhotos } from '../content/photos.ts'
 import { projects, showreel } from '../content/projects.ts'
-import { rentalPhotos } from '../content/rentals.ts'
+import { rentalPhotos, rentals } from '../content/rentals.ts'
+import { navigation, site, socialLinks } from '../content/site.ts'
 import { stories } from '../content/stories/index.ts'
 import type { Photo, VideoSource } from '../content/types.ts'
 
@@ -24,8 +25,13 @@ function checkUnique(label: string, values: string[]) {
   }
 }
 
-function checkText(label: string, ...values: string[]) {
-  if (values.some((value) => !value.trim())) problems.push(`${label} has empty text`)
+/** Reports blank strings anywhere inside a value, with the path to each one. */
+function checkText(path: string, value: unknown) {
+  if (typeof value === 'string') {
+    if (!value.trim()) problems.push(`${path} is empty`)
+  } else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) checkText(`${path}.${key}`, child)
+  }
 }
 
 function checkVideo(label: string, { provider, id }: VideoSource) {
@@ -47,28 +53,34 @@ checkUnique(
   gear.flatMap(({ groups }) => groups.flatMap(({ items }) => items.map(({ id }) => id))),
 )
 
+checkText('content', {
+  gear,
+  navigation,
+  pagePhotos,
+  projects,
+  rentalPhotos,
+  rentals,
+  site,
+  socialLinks,
+  stories,
+})
+
 checkVideo('Showreel', showreel)
-for (const { slug, title, location, description = [], video } of projects) {
-  checkText(`Project "${slug}"`, title, location, ...description)
+for (const { slug, video } of projects) {
   if (video) checkVideo(`Project "${slug}"`, video)
 }
 
-for (const { slug, name, groups } of gear) {
-  checkText(`Gear category "${slug}"`, name, ...groups.map((group) => group.name))
-  for (const { id, name, quantity } of groups.flatMap(({ items }) => items)) {
-    checkText(`Gear item "${id}"`, name)
-    if (quantity !== undefined && !(Number.isInteger(quantity) && quantity > 0)) {
-      problems.push(`Gear item "${id}" has an invalid quantity: ${quantity}`)
-    }
+for (const { id, quantity } of gear.flatMap(({ groups }) => groups.flatMap(({ items }) => items))) {
+  if (quantity !== undefined && !(Number.isInteger(quantity) && quantity > 0)) {
+    problems.push(`Gear item "${id}" has an invalid quantity: ${quantity}`)
   }
 }
 
 const storyFolder = new URL('../content/stories/', import.meta.url)
-for (const [index, { slug, title, date, excerpt }] of stories.entries()) {
+for (const [index, { slug, date }] of stories.entries()) {
   const file = new URL(`${slug}.mdx`, storyFolder)
-  if (existsSync(file)) checkText(`Story file "${slug}.mdx"`, readFileSync(file, 'utf8'))
+  if (existsSync(file)) checkText(`${slug}.mdx`, readFileSync(file, 'utf8'))
   else problems.push(`Story "${slug}" has no MDX file`)
-  checkText(`Story "${slug}"`, title, excerpt)
   if (!isRealDate(date)) problems.push(`Story "${slug}" has an invalid date: ${date}`)
   if (index > 0 && date > stories[index - 1].date) problems.push(`Story "${slug}" is out of order`)
 }
@@ -82,9 +94,8 @@ const photos: Photo[] = [
   ...rentalPhotos,
   ...Object.values(pagePhotos),
 ]
-for (const { publicId, alt, width, height } of photos) {
+for (const { publicId, width, height } of photos) {
   if (!(width > 0 && height > 0)) problems.push(`Photo ${publicId} has no size`)
-  if (!alt.trim()) problems.push(`Photo ${publicId} has no alt text`)
 }
 
 const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
