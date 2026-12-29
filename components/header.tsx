@@ -1,94 +1,30 @@
-'use client'
+import Link from 'next/link'
+import { navigation, site } from '@/content/site'
+import Container from './container'
+import MobileMenu from './mobile-menu'
+import NavLink from './nav-link'
+import Wordmark from './wordmark'
 
-import NextLink from "next/link"
-import Container from "./container"
-import { LinkProps } from "@chakra-ui/react"
-import { usePathname } from "next/navigation"
-import { Link, Box, Heading, HStack, Text } from '@/components/chakra'
-
-function HeaderLink(props: LinkProps) {
-    const color = 'gray.500'
-    const hoverColor = 'black'
-    const pathname = usePathname()
-    const selected = pathname === props.href
-
-    return (
-        <Link
-            // color={selected ? hoverColor : color}
-            color={color}
-            fontSize='xs'
-            fontFamily='heading'
-            borderBottomWidth='1px'
-            borderBottomColor={selected ? color : 'transparent'}
-            textTransform='uppercase'
-            letterSpacing='xl'
-            _hover={{
-                borderBottomColor: hoverColor,
-                textDecoration: 'none',
-                color: hoverColor,
-            }}
-            {...props}
-        />
-    )
+export default function Header() {
+  return (
+    <header className="relative border-b">
+      <Container className="flex items-center justify-between py-6">
+        <Link href="/" aria-label={`${site.name} home`}>
+          <Wordmark />
+        </Link>
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {navigation.map(({ label, href }) => (
+              <li key={href}>
+                <NavLink href={href} className="font-heading text-xs uppercase tracking-label">
+                  {label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <MobileMenu />
+      </Container>
+    </header>
+  )
 }
-
-function Header() {
-    const nameColor = 'black'
-    const cinColor = 'gray.400'
-
-    return (
-        <Box borderBottomWidth='1px'>
-            <Container
-                justifyContent='space-between'
-                alignItems='center'
-                display='flex'
-                py={6}
-                as='nav'>
-                <NextLink href='/'>
-                    {/* <Image
-                        alt='think farm logo'
-                        src='/think-farm.png'
-                        height='64'
-                        width='64' /> */}
-                    <Heading
-                        fontSize='lg'
-                        textTransform='uppercase'
-                        letterSpacing='2xl'
-                        fontWeight='light'
-                        color={nameColor}
-                        as='h1'>
-                        Art Gajda{` `}
-                        <Text
-                            letterSpacing='xl'
-                            fontSize='sm'
-                            color={cinColor}
-                            as='span'>
-                            Cinematographer
-                        </Text>
-                    </Heading>
-                </NextLink>
-                <HStack
-                    align='center'
-                    justify='space-between'
-                    as='nav'
-                    spacing={8}
-                >
-                    <HeaderLink href='/work' as={NextLink}>
-                        Work
-                    </HeaderLink>
-                    <HeaderLink href='/gear-rental' as={NextLink}>
-                        Gear rental
-                    </HeaderLink>
-                    <HeaderLink href='/about' as={NextLink}>
-                        About
-                    </HeaderLink>
-                    <HeaderLink href='/contact' as={NextLink}>
-                        Contact
-                    </HeaderLink>
-                </HStack>
-            </Container>
-        </Box>
-    )
-}
-
-export default Header

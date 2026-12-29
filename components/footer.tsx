@@ -1,100 +1,43 @@
-'use client'
-import NextLink from "next/link"
-import Container from "./container"
-import { LinkProps, Stack } from "@chakra-ui/react"
-import Image from "next/image"
-import { usePathname } from "next/navigation"
-import { Link, Box, Heading, HStack, Text } from '@/components/chakra'
+import Image from 'next/image'
+import Link from 'next/link'
+import { navigation, site, socialLinks } from '@/content/site'
+import Container from './container'
+import NavLink from './nav-link'
+import Wordmark from './wordmark'
 
-function FooterLink(props: LinkProps) {
-    const color = 'gray.400'
-    const hoverColor = 'black'
-    const pathname = usePathname()
-    const selected = pathname === props.href
+const linkClass = 'transition-colors hover:text-black hover:underline'
 
-    return (
-        <Link
-            color={color}
-            fontSize='xs'
-            borderBottomWidth='1px'
-            borderBottomColor={selected ? color : 'transparent'}
-            _hover={{
-                borderBottomColor: hoverColor,
-                textDecoration: 'none',
-                color: hoverColor,
-            }}
-            {...props}
-        />
-    )
+export default function Footer() {
+  return (
+    <footer className="mt-16 border-t">
+      <Container className="flex flex-col items-center gap-8 py-14 text-center text-xs text-gray-500">
+        <Link href="/" aria-label={`${site.name} home`} className="flex flex-col items-center gap-2 text-black">
+          <Image alt="" src="/think-farm.png" width={64} height={64} />
+          <Wordmark />
+        </Link>
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+            {navigation.map(({ label, href }) => (
+              <li key={href}>
+                <NavLink href={href}>{label}</NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <address className="flex flex-wrap justify-center gap-x-8 gap-y-3 not-italic">
+          <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a>
+          <a href={site.phone.href} className={linkClass}>{site.phone.label}</a>
+          <span>{site.location}</span>
+        </address>
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+          {socialLinks.map(({ label, href }) => (
+            <li key={href}>
+              <a href={href} className={linkClass}>{label}</a>
+            </li>
+          ))}
+        </ul>
+        <p>© {site.name}</p>
+      </Container>
+    </footer>
+  )
 }
-
-function Header() {
-    const nameColor = 'black'
-    const cinColor = 'gray.400'
-
-    return (
-        <Box
-            borderTopWidth='1px'
-            position='relative'
-            bottom={0}
-        >
-            <Container
-                py={1}>
-                <Stack
-                    w='100%'
-                    py={14}
-                    align='center'
-                >
-                    <NextLink href='/'>
-                        <Image
-                            alt='think farm logo'
-                            src='/think-farm.png'
-                            height='64'
-                            width='64' />
-                    </NextLink>
-                    <Heading
-                        fontSize='lg'
-                        textTransform='uppercase'
-                        letterSpacing='2xl'
-                        fontWeight='light'
-                        color={nameColor}
-                        as='h1'>
-                        Art Gadja{` `}
-                        <Text
-                            letterSpacing='xl'
-                            fontSize='sm'
-                            color={cinColor}
-                            as='span'>
-                            Cinematographer
-                        </Text>
-                    </Heading>
-                    <HStack
-                        as='nav'
-                        mt={3}
-                        align='center'
-                        spacing={8}
-                        justify='space-between'
-                    >
-                        <FooterLink href='/work' as={NextLink}>
-                            Work
-                        </FooterLink>
-                        <FooterLink href='/not-for-profit' as={NextLink}>
-                            Not for profit
-                        </FooterLink>
-                        <FooterLink href='/about' as={NextLink}>
-                            Contact
-                        </FooterLink>
-                    </HStack>
-                </Stack>
-                <Box w='100%'>
-                    <Text
-                        fontSize='xs'
-                        color={cinColor}
-                    >Copyright {new Date().getFullYear()} | Arthur Gadja</Text>
-                </Box>
-            </Container>
-        </Box>
-    )
-}
-
-export default Header
